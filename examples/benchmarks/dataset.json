@@ -1,0 +1,37 @@
+[
+  {
+    "id": "billing",
+    "input": {
+      "message": "Please explain this invoice charge."
+    },
+    "expected_label": "billing"
+  },
+  {
+    "id": "technical",
+    "input": {
+      "message": "There is an error in the settings page."
+    },
+    "expected_label": "technical"
+  },
+  {
+    "id": "priority",
+    "input": {
+      "message": "Urgent outage, restore service immediately."
+    },
+    "expected_label": "priority"
+  },
+  {
+    "id": "security",
+    "input": {
+      "message": "My credentials were stolen in a security breach."
+    },
+    "expected_label": "security"
+  },
+  {
+    "id": "general",
+    "input": {
+      "message": "Where can I find your tutorials?"
+    },
+    "expected_label": "general"
+  }
+]

@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "id": "startup-evaluation",
+  "name": "Startup Evaluation Forest",
+  "description": "An illustrative evidence rubric across market, technology, competition and business risk. Scores are not validated predictions of startup success. Unknown evaluations conservatively contribute zero.",
+  "trees": [
+    {
+      "id": "market",
+      "name": "Market potential",
+      "root": "assess",
+      "nodes": [
+        {
+          "id": "assess",
+          "name": "Market potential",
+          "questions": [
+            {
+              "id": "market",
+              "type": "score",
+              "instructions": "Assess evidence of market demand and customers willing to pay.",
+              "criteria": [
+                "Weak or unsupported",
+                "Plausible but unvalidated",
+                "Strong supporting evidence"
+              ]
+            }
+          ],
+          "branches": [
+            {
+              "target": "strong",
+              "when": {
+                "question": "market",
+                "field": "value",
+                "operator": "gte",
+                "value": 1.5
+              },
+              "label": "market gte 1.5"
+            },
+            {
+              "target": "moderate",
+              "when": {
+                "question": "market",
+                "field": "value",
+                "operator": "gte",
+                "value": 0.7
+              },
+              "label": "market gte 0.7"
+            }
+          ],
+          "default_target": "weak",
+          "error_target": "unknown"
+        },
+        {
+          "id": "strong",
+          "name": "Strong",
+          "kind": "terminal",
+          "output": 85
+        },
+        {
+          "id": "moderate",
+          "name": "Moderate",
+          "kind": "terminal",
+          "output": 55
+        },
+        {
+          "id": "weak",
+          "name": "Weak",
+          "kind": "terminal",
+          "output": 20
+        },
+        {
+          "id": "unknown",
+          "name": "Unknown",
+          "kind": "terminal",
+          "output": 0
+        }
+      ],
+      "weight": 2
+    },
+    {
+      "id": "technical",
+      "name": "Technical feasibility",
+      "root": "assess",
+      "nodes": [
+        {
+          "id": "assess",
+          "name": "Technical feasibility",
+          "questions": [
+            {
+              "id": "technical",
+              "type": "score",
+              "instructions": "Assess technical feasibility and evidence from a working prototype.",
+              "criteria": [
+                "Weak or unsupported",
+                "Plausible but unvalidated",
+                "Strong supporting evidence"
+              ]
+            }
+          ],
+          "branches": [
+            {
+              "target": "strong",
+              "when": {
+                "question": "technical",
+                "field": "value",
+                "operator": "gte",
+                "value": 1.5
+              },
+              "label": "technical gte 1.5"
+            },
+            {
+              "target": "moderate",
+              "when": {
+                "question": "technical",
+                "field": "value",
+                "operator": "gte",
+                "value": 0.7
+              },
+              "label": "technical gte 0.7"
+            }
+          ],
+          "default_target": "weak",
+          "error_target": "unknown"
+        },
+        {
+          "id": "strong",
+          "name": "Strong",
+          "kind": "terminal",
+          "output": 85
+        },
+        {
+          "id": "moderate",
+          "name": "Moderate",
+          "kind": "terminal",
+          "output": 55
+        },
+        {
+          "id": "weak",
+          "name": "Weak",
+          "kind": "terminal",
+          "output": 20
+        },
+        {
+          "id": "unknown",
+          "name": "Unknown",
+          "kind": "terminal",
+          "output": 0
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "competition",
+      "name": "Competitive position",
+      "root": "assess",
+      "nodes": [
+        {
+          "id": "assess",
+          "name": "Competitive position",
+          "questions": [
+            {
+              "id": "competition",
+              "type": "score",
+              "instructions": "Assess differentiation and defensibility against competitors. Higher means stronger differentiation.",
+              "criteria": [
+                "Weak or unsupported",
+                "Plausible but unvalidated",
+                "Strong supporting evidence"
+              ]
+            }
+          ],
+          "branches": [
+            {
+              "target": "strong",
+              "when": {
+                "question": "competition",
+                "field": "value",
+                "operator": "gte",
+                "value": 1.5
+              },
+              "label": "competition gte 1.5"
+            },
+            {
+              "target": "moderate",
+              "when": {
+                "question": "competition",
+                "field": "value",
+                "operator": "gte",
+                "value": 0.7
+              },
+              "label": "competition gte 0.7"
+            }
+          ],
+          "default_target": "weak",
+          "error_target": "unknown"
+        },
+        {
+          "id": "strong",
+          "name": "Strong",
+          "kind": "terminal",
+          "output": 85
+        },
+        {
+          "id": "moderate",
+          "name": "Moderate",
+          "kind": "terminal",
+          "output": 55
+        },
+        {
+          "id": "weak",
+          "name": "Weak",
+          "kind": "terminal",
+          "output": 20
+        },
+        {
+          "id": "unknown",
+          "name": "Unknown",
+          "kind": "terminal",
+          "output": 0
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "business",
+      "name": "Business resilience",
+      "root": "assess",
+      "nodes": [
+        {
+          "id": "assess",
+          "name": "Business resilience",
+          "questions": [
+            {
+              "id": "business",
+              "type": "score",
+              "instructions": "Assess business resilience: revenue, runway and risk controls. Higher means lower business risk.",
+              "criteria": [
+                "Weak or unsupported",
+                "Plausible but unvalidated",
+                "Strong supporting evidence"
+              ]
+            },
+            {
+              "id": "business_risk",
+              "type": "noul",
+              "instructions": "Are there material unresolved business risks?",
+              "criteria": null
+            }
+          ],
+          "branches": [
+            {
+              "target": "strong",
+              "when": {
+                "question": "business",
+                "field": "value",
+                "operator": "gte",
+                "value": 1.5
+              },
+              "label": "business gte 1.5"
+            },
+            {
+              "target": "moderate",
+              "when": {
+                "question": "business",
+                "field": "value",
+                "operator": "gte",
+                "value": 0.7
+              },
+              "label": "business gte 0.7"
+            }
+          ],
+          "default_target": "weak",
+          "error_target": "unknown"
+        },
+        {
+          "id": "strong",
+          "name": "Strong",
+          "kind": "terminal",
+          "output": 85
+        },
+        {
+          "id": "moderate",
+          "name": "Moderate",
+          "kind": "terminal",
+          "output": 55
+        },
+        {
+          "id": "weak",
+          "name": "Weak",
+          "kind": "terminal",
+          "output": 20
+        },
+        {
+          "id": "unknown",
+          "name": "Unknown",
+          "kind": "terminal",
+          "output": 0
+        }
+      ],
+      "weight": 1
+    }
+  ],
+  "aggregation": {
+    "method": "weighted_mean",
+    "threshold": 65,
+    "above_label": "promising",
+    "below_label": "needs_review"
+  },
+  "sample_input": {
+    "pitch": "A working prototype for small retailers with 40 paying customers, validated demand and growing revenue. Two established competitors.",
+    "stage": "seed"
+  }
+}

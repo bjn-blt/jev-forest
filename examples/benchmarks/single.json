@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "id": "benchmark-single",
+  "name": "Routing: single",
+  "description": "Comparable support-routing benchmark; labels are security, priority, billing, technical or general.",
+  "trees": [
+    {
+      "id": "single",
+      "name": "Single batched evaluation",
+      "root": "assess",
+      "nodes": [
+        {
+          "id": "assess",
+          "name": "Batch all routing questions",
+          "questions": [
+            {
+              "id": "risk",
+              "type": "noul",
+              "instructions": "Does this message report a security incident, fraud, stolen credentials or exposed data?",
+              "criteria": null
+            },
+            {
+              "id": "urgency",
+              "type": "score",
+              "instructions": "Rate the urgency of the customer's request.",
+              "criteria": [
+                "Routine: can wait",
+                "Time-sensitive: resolve today",
+                "Critical: immediate response needed"
+              ]
+            },
+            {
+              "id": "intent",
+              "type": "choice",
+              "instructions": "Classify the customer's primary support intent.",
+              "criteria": {
+                "billing": "Payments, charges, invoices or refunds",
+                "technical": "Software errors, login failures or outages",
+                "general": "Other help or questions"
+              }
+            }
+          ],
+          "branches": [
+            {
+              "target": "security",
+              "when": {
+                "question": "risk",
+                "field": "yes_probability",
+                "operator": "gte",
+                "value": 0.7
+              },
+              "label": "risk gte 0.7"
+            },
+            {
+              "target": "priority",
+              "when": {
+                "question": "urgency",
+                "field": "value",
+                "operator": "gte",
+                "value": 1.4
+              },
+              "label": "urgency gte 1.4"
+            },
+            {
+              "target": "billing",
+              "when": {
+                "question": "intent",
+                "field": "value",
+                "operator": "eq",
+                "value": "billing"
+              },
+              "label": "intent eq billing"
+            },
+            {
+              "target": "technical",
+              "when": {
+                "question": "intent",
+                "field": "value",
+                "operator": "eq",
+                "value": "technical"
+              },
+              "label": "intent eq technical"
+            }
+          ],
+          "default_target": "general",
+          "error_target": "manual_review"
+        },
+        {
+          "id": "security",
+          "name": "Security",
+          "kind": "terminal",
+          "output": "security"
+        },
+        {
+          "id": "priority",
+          "name": "Priority",
+          "kind": "terminal",
+          "output": "priority"
+        },
+        {
+          "id": "billing",
+          "name": "Billing",
+          "kind": "terminal",
+          "output": "billing"
+        },
+        {
+          "id": "technical",
+          "name": "Technical",
+          "kind": "terminal",
+          "output": "technical"
+        },
+        {
+          "id": "general",
+          "name": "General",
+          "kind": "terminal",
+          "output": "general"
+        },
+        {
+          "id": "manual_review",
+          "name": "Manual Review",
+          "kind": "terminal",
+          "output": "manual_review"
+        }
+      ],
+      "weight": 1
+    }
+  ],
+  "aggregation": {
+    "method": "priority",
+    "priority": [
+      "manual_review",
+      "security",
+      "priority",
+      "billing",
+      "technical",
+      "general"
+    ]
+  },
+  "sample_input": {
+    "message": "I was charged twice and need a refund ASAP. Please help.",
+    "customer_tier": "business"
+  }
+}
