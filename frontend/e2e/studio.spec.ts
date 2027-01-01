@@ -8,6 +8,7 @@ test("load support, run, inspect branches and compare recorded runs", async ({pa
   await page.getByTestId("run-forest").click();
   await expect(page.getByTestId("run-status")).toHaveText("completed");
   await expect(page.getByTestId("aggregate-label")).toHaveText("priority");
+  await expect(page.locator(".react-flow__minimap-node").last()).toBeVisible();
   await page.getByTestId("node-risk-screen").click();
   const inspector = page.getByRole("complementary",{name:"Decision inspector"});
   await expect(inspector.getByText("Yes-probability")).toBeVisible();
@@ -25,7 +26,7 @@ test("startup demo, malformed input and simulated fallback", async ({page}) => {
   await expect(page.getByTestId("run-status")).toHaveText("completed");
   await expect(page.getByTestId("aggregate-label")).toHaveText("promising");
   await page.getByLabel("Input state").fill("not JSON");
-  await page.getByTestId("run-forest").click();
+  await page.getByRole("button", {name:"Run with input"}).click();
   await expect(page.getByRole("alert").filter({hasText:"not valid JSON"})).toBeVisible();
   await page.getByLabel("ACTIVE FOREST").selectOption("customer-support");
   await page.getByText("Execution settings",{exact:true}).click();
@@ -66,8 +67,12 @@ test("small-screen workflow remains usable", async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto("/");
   await page.getByLabel("ACTIVE FOREST").selectOption("customer-support");
+  await expect(page.getByLabel("Focus tree")).toHaveValue("intent");
+  await expect(page.getByTestId("run-forest")).toBeInViewport();
   await page.getByTestId("run-forest").click();
   await expect(page.getByTestId("run-status")).toHaveText("completed");
   await expect(page.getByTestId("aggregate-label")).toHaveText("priority");
+  await page.getByLabel("Focus tree").selectOption("all");
+  await expect(page.getByTestId("node-risk-screen")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

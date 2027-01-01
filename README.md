@@ -4,7 +4,7 @@ Build AI decision trees, trace each branch and compare results on labeled exampl
 
 Created by [Baizhan Baibolat](https://github.com/bjn-blt) · [MIT License](LICENSE) · [Windows guide](docs/desktop.md) · [Run from source](#run-from-source) · [Security](SECURITY.md)
 
-![Jev Forest showing a completed support ticket, the selected risk decision and the execution trace](docs/images/forest-studio.png)
+![Jev Forest with a black sidebar, green decision paths and a white inspector showing the risk assessment for a support ticket](docs/images/forest-studio.png)
 
 ## Try your first forest
 
@@ -16,7 +16,7 @@ The sample labels and mock responses demonstrate how the engine works. They do n
 
 ## Windows portable app
 
-For a packaged release, download `Jev-Forest-0.1.0-Windows-x64.exe` and `SHA256SUMS.txt` from **Releases**. [Check the file](docs/desktop.md#start-and-use-the-app) and double-click it. The unsigned x64 app includes the Studio, local service and runtimes. Mock works offline without an API key.
+Download `Jev-Forest-0.1.1-Windows-x64.exe` and `SHA256SUMS.txt` from the [latest release](https://github.com/bjn-blt/jev-forest/releases/latest). [Check the file](docs/desktop.md#start-and-use-the-app) and double-click it. The unsigned x64 app includes the Studio, local service and runtimes. Mock works offline without an API key.
 
 Source archives exclude binaries. To create the executable yourself, follow the [Windows build instructions](docs/desktop.md#build-from-source). The desktop app keeps its data in `%APPDATA%\Jev Forest`, separate from the source checkout.
 

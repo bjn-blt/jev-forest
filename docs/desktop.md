@@ -9,12 +9,12 @@ Use the executable and `SHA256SUMS.txt` from the same GitHub release or [build t
 To verify a download, open PowerShell in the folder containing both files. The command should return `True`. If it returns `False`, do not run the file.
 
 ```powershell
-$file = 'Jev-Forest-0.1.0-Windows-x64.exe'
+$file = 'Jev-Forest-0.1.1-Windows-x64.exe'
 $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash
 (Get-Content -LiteralPath .\SHA256SUMS.txt) -contains "$hash  $file"
 ```
 
-1. Double-click `Jev-Forest-0.1.0-Windows-x64.exe`.
+1. Double-click `Jev-Forest-0.1.1-Windows-x64.exe`.
 2. Select a sample forest, keep **Mock** selected and click **Run forest**.
 3. Inspect graph nodes or trace rows, edit a configuration, or open **Experiments** to compare architectures against labeled inputs. Save configuration changes before executing them.
 4. Close the app normally when finished. It owns and stops its bundled local service.

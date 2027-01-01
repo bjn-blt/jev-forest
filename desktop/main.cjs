@@ -78,7 +78,7 @@ async function showFailure() {
   if (!window || window.isDestroyed()) return;
   await window.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(
     '<html><head><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"></head>' +
-    '<body style="font:18px system-ui;background:#101914;color:#e0ebdf;padding:64px"><h1>Local service stopped</h1>' +
+    '<body style="font:18px system-ui;background:#fff;color:#121212;padding:64px"><h1>Local service stopped</h1>' +
     '<p>Your saved forests and history are kept safely in your data folder.</p>' +
     '<p>Choose <b>Application → Restart Jev Forest</b> to reconnect.</p></body></html>'
   ));
@@ -154,7 +154,7 @@ async function launch() {
   await startBackend();
   window = new BrowserWindow({
     title: 'Jev Forest', width: 1500, height: 1000, minWidth: 900, minHeight: 650,
-    backgroundColor: '#101914', show: false, icon: path.join(__dirname, 'assets', 'icon.png'),
+    backgroundColor: '#ffffff', show: false, icon: path.join(__dirname, 'assets', 'icon.png'),
     webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true,
       webSecurity: true, spellcheck: false, navigateOnDragDrop: false },
   });

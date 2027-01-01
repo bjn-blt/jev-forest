@@ -1,7 +1,10 @@
 param([string]$Executable)
 $ErrorActionPreference = 'Stop'
 if (-not $Executable) {
-    $Executable = Join-Path (Split-Path -Parent $PSScriptRoot) 'artifacts\desktop\Jev-Forest-0.1.0-Windows-x64.exe'
+    $projectRoot = Split-Path -Parent $PSScriptRoot
+    $packagePath = Join-Path $projectRoot 'desktop\package.json'
+    $version = (Get-Content -Raw -LiteralPath $packagePath | ConvertFrom-Json).version
+    $Executable = Join-Path $projectRoot "artifacts\desktop\Jev-Forest-$version-Windows-x64.exe"
 }
 $applicationPath = (Resolve-Path -LiteralPath $Executable).Path
 if ([IO.Path]::GetExtension($applicationPath) -ne '.exe') { throw 'Select the built Windows executable.' }

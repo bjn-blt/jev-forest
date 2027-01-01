@@ -10,7 +10,8 @@ const os = require('node:os');
 
 const root = path.resolve(__dirname,'..');
 const work = fs.mkdtempSync(path.join(root,'artifacts','portable 森林 '));
-const source = path.join(root,'artifacts/desktop/Jev-Forest-0.1.0-Windows-x64.exe');
+const { version } = require('./package.json');
+const source = path.join(root, `artifacts/desktop/Jev-Forest-${version}-Windows-x64.exe`);
 const executable = path.join(work,'Jev Forest.exe');
 fs.copyFileSync(source,executable);
 const profile = path.join(work,'profile');

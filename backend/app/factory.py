@@ -47,7 +47,7 @@ def create_app(
 
     app = FastAPI(
         title="Jev Forest API",
-        version="0.1.0",
+        version="0.1.1",
         lifespan=lifespan,
         description="Local research engine. Independent project; not affiliated with TypeSafe AI.",
         responses={

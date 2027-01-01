@@ -16,7 +16,7 @@ class ErrorResponse(Model):
 class Health(Model):
     service: str = "jev-forest"
     status: str = "ok"
-    version: str = "0.1.0"
+    version: str = "0.1.1"
     jev_available: bool
     model: str
     persist_inputs: bool
